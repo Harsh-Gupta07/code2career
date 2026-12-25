@@ -1,0 +1,63 @@
+/* The scroll film. Type and colour tokens come from index.css. */
+.story { --head: 3.5rem; position: relative; margin-top: var(--head); height: 950vh; background: #dfeaf5; }
+.stage { position: sticky; top: var(--head); height: calc(100vh - var(--head)); height: calc(100svh - var(--head)); overflow: hidden; }
+.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.5s; }
+.poster.gone { opacity: 0; }
+
+.hero-copy h1 { font-family: 'Bricolage Grotesque Variable', sans-serif; font-weight: 800; letter-spacing: -0.045em; font-size: clamp(2.4rem, 4.6vw, 4.6rem); line-height: 0.98; text-wrap: balance; color: #0d0d12; }
+.hero-lead { margin-top: 1.1rem; font-size: clamp(1.05rem, 1.25vw, 1.25rem); line-height: 1.5; max-width: 32em; color: #2a2a33; font-weight: 500; }
+.hero-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 1.6rem; }
+.hero-act p { font-size: 1.05rem; white-space: nowrap; }
+.hero-act strong { font-weight: 700; }
+.hero-act s { margin-left: 0.4rem; opacity: 0.75; }
+.hero-copy.over { isolation: isolate; z-index: 2; position: absolute; left: clamp(1.25rem, 5vw, 5.5rem); top: 8vh; width: min(37rem, 43vw); opacity: 0; transition: opacity 0.35s; }
+.hero-copy.over.on { opacity: 1; }
+.hero-copy.over:not(.on) { pointer-events: none; }
+
+/* Captions are the printed label beside a museum model: solid, so they read over any scene. */
+.caption {
+  position: absolute; bottom: 11vh; width: min(25rem, 32vw); padding: 1.5rem 1.6rem 1.6rem;
+  background: #fffaf0; color: #0d0d12; border: 2px solid #0d0d12; border-radius: 1.25rem; box-shadow: 6px 6px 0 #0d0d12;
+  opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 0.35s, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.45s;
+}
+.caption.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.caption.left { left: clamp(1.25rem, 5vw, 5.5rem); }
+.caption.right { right: clamp(1.25rem, 5vw, 5.5rem); }
+.caption h2, .stills h2 { font-family: 'Bricolage Grotesque Variable', sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: clamp(1.4rem, 2vw, 2rem); line-height: 1.05; text-wrap: balance; }
+.caption p, .stills figcaption p { margin-top: 0.6rem; font-size: 1.06rem; line-height: 1.5; color: #3a3a45; font-weight: 500; }
+.stills figcaption p { color: #4a4a57; }
+.track { position: absolute; inset: auto 0 0 0; height: 4px; background: rgb(14 27 61 / 0.18); }
+.track div { height: 100%; background: #e31d2e; transform: scaleX(0); transform-origin: left; }
+
+@media (max-width: 820px) {
+  .story { height: 800vh; }
+  .hero-copy.over { top: auto; bottom: 4px; left: 0; right: 0; width: auto; padding: 1.3rem 1.25rem 1.6rem; background: #fffaf0; border-top: 2px solid #0d0d12; }
+  .hero-copy h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+  .hero-lead { margin-top: 0.7rem; font-size: 1rem; line-height: 1.42; }
+  .hero-act { margin-top: 1rem; gap: 0.6rem 1.1rem; }
+  .caption, .caption.left, .caption.right { left: 1rem; right: 1rem; bottom: 1.6rem; width: auto; padding: 1.05rem 1.15rem 1.15rem; }
+  .caption p { margin-top: 0.4rem; font-size: 1rem; }
+}
+@media (max-height: 560px) and (min-width: 600px) {
+  .hero-copy h1 { font-size: 2rem; }
+  .hero-copy.over { top: 14px; }
+  .caption { bottom: 2.6rem; padding: 0.9rem 1.1rem; }
+}
+
+.stills { background: #f4f6fa; padding-bottom: 4rem; }
+.stills img { width: 100%; height: auto; display: block; }
+.still-hero .hero-copy { padding: 7rem clamp(1.25rem, 5vw, 5.5rem) 2.5rem; max-width: 52rem; }
+.stills figure { max-width: 70rem; margin: 3.5rem auto 0; padding-inline: 1.25rem; }
+.stills figcaption { max-width: 38rem; padding-top: 1rem; }
+
+/* A coloured tag above each caption, one colour per beat */
+.caption::before { content: attr(data-tag); display: inline-block; margin-bottom: 0.6rem; padding: 0.25rem 0.7rem; border: 2px solid #0d0d12; border-radius: 999px; background: var(--tag, #ffd60a); font: 700 0.72rem/1.2 'Plus Jakarta Sans Variable', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-copy h1 em { font-style: normal; position: relative; z-index: 0; white-space: nowrap; }
+.hero-copy h1 em::before { content: ""; position: absolute; z-index: -1; inset: 0.55em -0.06em 0.04em; background: #ffd60a; border-radius: 0.2em; transform: rotate(-1.5deg); }
+.hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.1rem; padding: 0.4rem 0.9rem; border: 2px solid #0d0d12; border-radius: 999px; background: #fff; font: 700 0.82rem/1.2 'Plus Jakarta Sans Variable', sans-serif; letter-spacing: 0.04em; box-shadow: 3px 3px 0 #0d0d12; }
+.hero-badge i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #e8202f; animation: blip 1.4s ease-in-out infinite; }
+@keyframes blip { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .hero-badge i { animation: none; } }
+@media (max-width: 47.99rem) { .hero-badge { display: none; } }
+.hero-copy.over::before { content: ""; position: absolute; z-index: -1; inset: -6rem -8rem -5rem -12rem; background: radial-gradient(closest-side, rgb(223 234 245 / 0.92), rgb(223 234 245 / 0.75) 60%, transparent); pointer-events: none; }
+@media (max-width: 47.99rem) { .hero-copy.over::before { display: none; } }
