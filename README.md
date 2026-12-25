@@ -20,7 +20,7 @@ Upload everything inside `dist/` to your hosting. It works at a domain root or i
 After deploying, set `og:image` in `index.html` to the full address (`https://.../og.jpg`), or WhatsApp will not show the preview picture.
 
 ## Live site
-Every push to `main` builds the site and deploys it to GitHub Pages (`.github/workflows/deploy.yml`).
+Every push to `main` builds the site and pushes it to the `gh-pages` branch, which GitHub Pages serves at https://harsh-gupta07.github.io/code2career/ (`.github/workflows/deploy.yml`).
 
 ## Credits
 - People: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatars, MIT licence (`public/people/LICENSE-Rocketbox.md`), converted with `tools/convert-people.cjs`.
