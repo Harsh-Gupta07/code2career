@@ -8,7 +8,7 @@ export const config = {
   site: 'https://scalive.in',
   siteLabel: 'scalive.in',
   fee: 30000,
-  earlyFee: 26000,
+  earlyFee: 27000,
   seatsMin: 25,
   seatsMax: 30,
   hours: 490,
@@ -18,9 +18,9 @@ export const config = {
   email: 'info@scalive.in',
   address: 'H-33, Sector A, opposite Ajanta Complex, Indrapuri, Bhopal, Madhya Pradesh',
   /** Digits only with country code, e.g. '917314853128'. Adds a WhatsApp option when set. */
-  whatsapp: '',
+  whatsapp: '917314853128',
   /** e.g. '15 January 2027' */
-  startDate: '',
+  startDate: '29 March 2027',
   /** e.g. '5 January 2027' */
   earlyFeeEnds: '',
 };

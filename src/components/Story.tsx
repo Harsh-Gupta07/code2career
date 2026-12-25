@@ -53,7 +53,7 @@ const TAGS: Record<string, [string, string]> = {
 function HeroCopy() {
   return (
     <>
-      <p className="hero-badge"><i aria-hidden="true" />Only {config.seatsMax} seats in the batch</p>
+      <p className="hero-badge"><i aria-hidden="true" />{config.startDate ? `Starts ${config.startDate} · ${config.seatsMax} seats only` : `Only ${config.seatsMax} seats in the batch`}</p>
       <h1>From your first line of code to your <em>first interview</em></h1>
       <p className="hero-lead">
         {config.batch} is the premium full stack and AI batch at {config.academy}, {config.city}. {config.hours} hours, about {config.months} months,{' '}

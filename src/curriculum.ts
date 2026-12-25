@@ -1,18 +1,21 @@
 /** From the Code2Career brochure (hours) and the batch delivery plan (months). */
 export type Subject = { name: string; hours: number };
-export type Track = { name: string; hours: number; subjects: Subject[] };
+/** `note` is a line under a short track, taken from the delivery plan. */
+export type Track = { name: string; hours: number; subjects: Subject[]; note?: string };
 
+// The brochure counts DSA, system design and DevOps inside Backend (315 hours in all); the page shows them as their own boxes
 export const tracks: Track[] = [
-  { name: 'Backend', hours: 315, subjects: [
+  { name: 'Backend', hours: 195, subjects: [
     { name: 'Core Java', hours: 50 }, { name: 'Advanced Java', hours: 30 }, { name: 'Java 8', hours: 20 },
-    { name: 'Data structures and algorithms', hours: 70 }, { name: 'Spring and Spring Boot', hours: 60 },
-    { name: 'Spring Security', hours: 20 }, { name: 'Spring AI', hours: 15 },
-    { name: 'Low-level system design', hours: 30 }, { name: 'DevOps', hours: 20 } ] },
+    { name: 'Spring and Spring Boot', hours: 60 }, { name: 'Spring Security', hours: 20 }, { name: 'Spring AI', hours: 15 } ] },
   { name: 'Frontend', hours: 150, subjects: [
     { name: 'HTML', hours: 13 }, { name: 'CSS', hours: 20 }, { name: 'JavaScript', hours: 35 },
     { name: 'AJAX and Fetch', hours: 15 }, { name: 'Tailwind CSS', hours: 12 }, { name: 'GSAP', hours: 10 },
     { name: 'React', hours: 45 } ] },
-  { name: 'Database', hours: 25, subjects: [{ name: 'RDBMS and SQL', hours: 25 }] },
+  { name: 'DSA', hours: 70, subjects: [{ name: 'Data structures and algorithms', hours: 70 }], note: 'More than 300 questions worked through, from month 2 on.' },
+  { name: 'System design', hours: 30, subjects: [{ name: 'Low-level system design', hours: 30 }], note: 'How to structure the backends you build.' },
+  { name: 'DevOps', hours: 20, subjects: [{ name: 'Docker', hours: 0 }, { name: 'CI/CD', hours: 0 }], note: 'Used in month 5 to deploy your backend for real.' },
+  { name: 'Database', hours: 25, subjects: [{ name: 'RDBMS and SQL', hours: 25 }], note: 'Ends with a SQL case study in month 2.' },
 ];
 
 export type Month = { focus: string; make: string };
