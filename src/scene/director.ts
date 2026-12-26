@@ -79,6 +79,7 @@ export class Director {
   private lamp = new THREE.PointLight('#FFD9A0', 0, 14, 1.6);
   private glow = new THREE.PointLight('#BFE3D2', 0, 2.6, 1.8);
   private shell = buildShell();
+  private host!: { root: THREE.Object3D; head: THREE.Object3D; rest: THREE.Quaternion };
   private student: Person;
   private teacher: Person;
   private panel: Person;
@@ -213,6 +214,17 @@ export class Director {
     this.teacher = new Person(cast.teacher, { glasses: true });
     this.panel = new Person(cast.panel);
     scene.add(this.student.root, this.teacher.root, this.panel.root);
+
+    // Reception: sits facing the entrance, and turns to follow whoever walks in
+    const host = new Person(cast.reception, { turban: '#E07A12' });
+    host.apply({ ...sitting(0.86, 0.36), lean: 0.04 });
+    host.root.position.set(4.02, 0, -1.75);
+    host.root.rotation.y = -E;
+    const seat = P.officeChair();
+    seat.position.set(4.05, 0, -1.75);
+    seat.rotation.y = -E;
+    scene.add(host.root, seat);
+    this.host = { root: host.root, head: host.head(), rest: host.head().quaternion.clone() };
 
     // Teacher's wooden pointer, held in the right hand
     const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.14, 10), P.mat(C.board, { roughness: 0.4 }));
@@ -490,6 +502,11 @@ export class Director {
     const drop = ramp(p, ...T.pinned);
     this.pin.visible = drop > 0;
     this.pin.position.set(26.6 + 0.33, 1.605 + (1 - drop) * 0.25, ROOM.back + 0.21 + (1 - drop) * 0.8);
+
+    const { root, head: face, rest: ahead } = this.host;
+    const to = this.student.root.position;
+    const turn = Math.atan2(to.z - root.position.z, root.position.x - to.x);
+    face.quaternion.copy(ahead).multiply(this.quat.setFromEuler(this.euler.set(0.02, Math.max(-0.9, Math.min(0.9, turn)), 0)));
 
     // Classmates follow the teacher, and glance up as the student arrives
     const glance = ramp(p, 0.285, 0.3) * (1 - ramp(p, 0.325, 0.345));

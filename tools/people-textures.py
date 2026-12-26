@@ -4,9 +4,12 @@ from PIL import Image
 src, out = sys.argv[1], sys.argv[2]
 cast = [('student','Adults/Male_Adult_10',1024,(165,112,80)),('teacher','Professions/Business_Male_06',1024,(178,126,96)),
  ('panel','Professions/Business_Female_01',1024,(170,116,84)),('m09','Adults/Male_Adult_09',512,(150,100,70)),('m17','Adults/Male_Adult_17',512,(140,94,64)),
- ('m08','Adults/Male_Adult_08',512,(168,116,84)),('f08','Adults/Female_Adult_08',512,(178,124,92)),('f12','Adults/Female_Adult_12',512,(160,108,78)),('f09','Adults/Female_Adult_09',512,(182,130,98))]
+ ('m08','Adults/Male_Adult_08',512,(168,116,84)),('f08','Adults/Female_Adult_08',512,(178,124,92)),('f12','Adults/Female_Adult_12',512,(160,108,78)),('f09','Adults/Female_Adult_09',512,(182,130,98)),
+ ('reception','Adults/Male_Adult_15',1024,(176,122,88))]
+only = sys.argv[3:]  # optional: just these names
 def ramp(x,a,b): return np.clip((x-a)/(b-a),0,1)
 for name, path, size, target in cast:
+    if only and name not in only: continue
     def load(t):
         f = glob.glob(f'{src}/{path}/Textures/*_{t}.tga'); return Image.open(f[0]) if f else None
     ratio = None

@@ -128,11 +128,16 @@ export function buildBuilding() {
 
 
   // Lobby
-  box(0.62, 1.05, 2.3, 3.4, 0.525, -2.55, C.chalk, 0.02);
-  box(0.66, 0.06, 2.36, 3.4, 1.08, -2.55, C.board, 0.01);
-  box(0.03, 0.75, 2.2, 3.08, 0.5, -2.55, C.board, 0.004);
+  // Reception desk, open at the back for whoever sits there
+  box(0.06, 0.8, 2.3, 3.12, 0.4, -1.95, C.chalk, 0.01);
+  for (const z of [-3.07, -0.83]) box(0.56, 0.8, 0.06, 3.4, 0.4, z, C.chalk, 0.01);
+  box(0.66, 0.05, 2.36, 3.4, 0.825, -1.95, C.board, 0.01);
+  box(0.03, 0.56, 2.1, 3.08, 0.4, -1.95, C.board, 0.004);
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.78), new THREE.MeshBasicMaterial({ map: receptionSign(), transparent: true, toneMapped: false }));
-  sign.position.set(2.4, 2.05, back + WALL / 2 + 0.012);
+  // On the wall you face as you walk in, behind reception
+  sign.scale.setScalar(1.3);
+  sign.position.set(ROOM.lobby[1] - WALL / 2 - 0.012, 2.45, -1.6);
+  sign.rotation.y = -Math.PI / 2;
   sign.userData.keep = true;
   s.add(sign);
   put(P.bookshelf(1.2), 1.0, 0, back + 0.3);

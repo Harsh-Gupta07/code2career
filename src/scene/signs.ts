@@ -133,8 +133,7 @@ export function topSign() {
 
 export function receptionSign() {
   return paint(1200, 390, (g) => {
-    g.fillStyle = '#FFFFFF';
-    g.fillRect(0, 0, 1200, 390);
+    g.clearRect(0, 0, 1200, 390);
     drawLogo(g, 120, 40, 310);
   }, (redraw) => logoReady.then(redraw));
 }
