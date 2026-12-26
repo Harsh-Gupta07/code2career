@@ -78,7 +78,15 @@ export function useScrollFx() {
       gsap.to(rail, {
         x: () => -distance(),
         ease: 'none',
-        scrollTrigger: { trigger: pin, start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true },
+        scrollTrigger: {
+          trigger: pin,
+          // Hold it just under the fixed header, so nothing hides behind it
+          start: () => `top ${document.querySelector<HTMLElement>('.site-header')?.offsetHeight ?? 0}px`,
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+        },
       });
       return () => rail.classList.remove('is-rail');
     });

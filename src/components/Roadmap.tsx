@@ -14,7 +14,7 @@ export function Roadmap() {
   return (
     <section id="roadmap" aria-labelledby="roadmap-title" className="tone-dark bg-ink text-chalk">
       <div data-rail-pin className="overflow-hidden">
-        <div className="wrap section lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-20">
+        <div className="wrap section lg:flex lg:h-[calc(100svh-3.5rem)] lg:flex-col lg:justify-center lg:py-6">
           <div className="max-w-2xl" data-reveal>
             <span className="eyebrow" style={{ ['--dot' as string]: 'var(--color-yellow)' }}>
               7 months
@@ -24,7 +24,7 @@ export function Roadmap() {
             </h2>
             <p className="lede mt-5">Each month has one focus, and you end it with something you have made.</p>
           </div>
-          <ol className="months mt-12 sm:grid-cols-2 lg:mt-14" data-rail>
+          <ol className="months mt-12 sm:grid-cols-2 lg:mt-8" data-rail>
             {months.map((m, i) => (
               <li key={m.focus} className="card month" style={{ ['--bg' as string]: TONE[i], ['--shadow' as string]: 'var(--color-chalk)' }}>
                 <p className="month-n" aria-hidden="true">

@@ -159,7 +159,11 @@
   .month-n { font-family: var(--font-display); font-weight: 800; font-size: 4.5rem; line-height: 0.8; letter-spacing: -0.06em; }
   @media (min-width: 64rem) {
     .months.is-rail { display: flex; width: max-content; gap: 1.5rem; padding-right: 10vw; }
-    .months.is-rail .month { width: 22rem; min-height: 24rem; }
+    /* Sized to the screen: the heading block above takes about 17rem, the header 3.5rem */
+    .months.is-rail .month { width: 21rem; min-height: 0; height: clamp(13rem, calc(100svh - 22rem), 23rem); padding: 1.35rem 1.5rem; }
+    .months.is-rail .month-n { font-size: clamp(2.6rem, 6.5svh, 4.5rem); }
+    .months.is-rail .month h3 { font-size: clamp(1.25rem, 2.6svh, 1.6rem); }
+    .months.is-rail .month > p:nth-child(2) { margin-top: 0.9rem; }
   }
 
   /* Offer */
