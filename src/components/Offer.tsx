@@ -8,9 +8,12 @@ export function Offer() {
     <section id="fee" aria-labelledby="fee-title" className="relative overflow-hidden bg-yellow">
       <div className="wrap section grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-center lg:gap-16">
         <div data-reveal>
-          <span className="eyebrow">Early-bird fee</span>
+          <span className="eyebrow">{config.earlyFeeEnds ? `Early bird · till ${config.earlyFeeEnds.replace(/ \d{4}$/, '')}` : 'Early-bird fee'}</span>
           <h2 id="fee-title" className="h-lg mt-5" data-split>
-            What your seat costs
+            Skip the {rupees(config.fee)}.{' '}
+            <span className="mark" style={{ ['--mark' as string]: 'var(--color-chalk)' }}>
+              Lock in early.
+            </span>
           </h2>
           <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-3">
             <p className="offer-price" data-price>
@@ -30,7 +33,11 @@ export function Offer() {
               You save {rupees(saved)}
             </p>
           )}
-          {config.earlyFeeEnds && <p className="mt-4 text-lg font-semibold">Open until {config.earlyFeeEnds}.</p>}
+          {config.earlyFeeEnds && (
+            <p className="mt-5 text-xl font-bold leading-snug">
+              Early bird closes on {config.earlyFeeEnds}. After that, it is {rupees(config.fee)}.
+            </p>
+          )}
           <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed">
             The batch is {config.seatsMin} to {config.seatsMax} students. It is selective and mentor-led, and the
             assignment for every topic gets checked.

@@ -106,7 +106,7 @@ export const BEATS: Beat[] = [
   },
   {
     id: 'lab', from: 0.57, to: 0.695, side: 'right', title: 'Then you build it yourself',
-    text: 'Practical sessions, checked assignments and weekly tests. By the end, three projects are live on the internet.',
+    text: 'Practical classes, checked assignments and weekly tests. By the end, three projects are live on the internet.',
   },
   {
     id: 'list', from: 0.775, to: 0.858, side: 'right', title: 'Your name goes on the list',

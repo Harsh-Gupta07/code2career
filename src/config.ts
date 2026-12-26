@@ -22,7 +22,7 @@ export const config = {
   /** e.g. '15 January 2027' */
   startDate: '29 March 2027',
   /** e.g. '5 January 2027' */
-  earlyFeeEnds: '',
+  earlyFeeEnds: '15 March 2027',
 };
 
 export const rupees = (n: number) => '₹' + n.toLocaleString('en-IN');

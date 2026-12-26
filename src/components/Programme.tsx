@@ -23,7 +23,7 @@ export function Programme() {
           </h2>
           <p className="lede mt-5">
             {config.hoursPerDay} hours a day, for about {config.months} months. Backend, frontend, DSA, system design, DevOps
-            and databases, taught in a fixed order and practised in the lab.
+            and databases, taught in a fixed order and practised hands-on in practical classes.
           </p>
         </div>
 

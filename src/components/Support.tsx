@@ -11,7 +11,7 @@ const parts = [
     bg: 'var(--color-sky)',
   },
   {
-    where: 'In the lab',
+    where: 'In practical classes',
     title: 'You do not just learn a topic. You build with it.',
     body: [
       'Hackathons during the batch, and three projects taken all the way to a live URL.',
@@ -41,7 +41,7 @@ export function Support() {
           <h2 id="how-title" className="h-lg mt-5" data-split>
             You just <span className="mark" style={{ ['--mark' as string]: 'var(--color-sky)' }}>walked through it</span>
           </h2>
-          <p className="lede mt-5">A classroom, a lab, a notice board. Here is what each one asks of you, and what you get back.</p>
+          <p className="lede mt-5">A classroom, practical classes, a notice board. Here is what each one asks of you, and what you get back.</p>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3" data-stagger>

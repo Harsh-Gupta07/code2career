@@ -45,7 +45,7 @@ const canRender3D = () => {
 const TAGS: Record<string, [string, string]> = {
   enter: ['Day one', '#ffd60a'],
   class: ['Classroom', '#4da3ff'],
-  lab: ['Lab', '#3dbe5a'],
+  lab: ['Practical classes', '#3dbe5a'],
   list: ['Shortlist', '#b9a6ff'],
   placed: ['Interview', '#e8202f'],
 };
@@ -77,7 +77,7 @@ function StillStory() {
         <div className="hero-copy">
           <HeroCopy />
         </div>
-        <img src="./stills/hero.jpg" alt="Architectural model of the academy with a student arriving at the gate" width={1440} height={900} />
+        <img src="./stills/hero.jpg" alt="The academy building with a student arriving at the gate" width={1440} height={900} />
       </div>
       {BEATS.map((b) => (
         <figure key={b.id}>
