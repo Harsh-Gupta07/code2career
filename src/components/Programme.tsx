@@ -19,7 +19,7 @@ export function Programme() {
         <div className="max-w-3xl" data-reveal>
           <span className="eyebrow">The programme</span>
           <h2 id="programme-title" className="h-lg mt-5" data-split>
-            What the <span className="mark">{config.hours} hours</span> hold
+            What the <span className="mark">{config.hours} hours</span> hold?
           </h2>
           <p className="lede mt-5">
             {config.hoursPerDay} hours a day, for about {config.months} months. Backend, frontend, DSA, system design, DevOps
