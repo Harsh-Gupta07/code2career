@@ -11,6 +11,9 @@ import * as P from './props';
 
 const E = Math.PI / 2;
 
+/** Phones open and close on the building seen from nearly head-on, so all of it fits a tall frame. */
+const PHONE_FRONT = { pos: [-26.5, 6.8, 10.6] as const, look: [3.4, 1.4, 0] as const };
+
 /** Light through the day: [p, sun colour, sun power, sun offset, sky, ground bounce, ambient, backdrop] */
 const DAY: { p: number; sun: string; power: number; dir: [number, number, number]; sky: string; bounce: string; amb: number; back: string; lamp: number }[] = [
   { p: 0, sun: '#FFE2B8', power: 3.1, dir: [-13, 14, 11], sky: '#DCE6E6', bounce: '#B9AE92', amb: 1.15, back: '#CFDDEC', lamp: 0 },
@@ -216,12 +219,12 @@ export class Director {
     scene.add(this.student.root, this.teacher.root, this.panel.root);
 
     // Reception: sits facing the entrance, and turns to follow whoever walks in
-    const host = new Person(cast.reception, { turban: '#E07A12' });
-    host.apply({ ...sitting(0.86, 0.36), lean: 0.04 });
-    host.root.position.set(4.02, 0, -1.75);
+    const host = new Person(cast.reception, { dupatta: ['#F6C445', '#C2255C'] });
+    host.apply({ ...sitting(0.85, 0.3), lean: 0.07, lh: [0.09, 0.885, 0.32], rh: [-0.11, 0.885, 0.28] });
+    host.root.position.set(3.88, 0, -1.75);
     host.root.rotation.y = -E;
     const seat = P.officeChair();
-    seat.position.set(4.05, 0, -1.75);
+    seat.position.set(3.93, 0, -1.75);
     seat.rotation.y = -E;
     scene.add(host.root, seat);
     this.host = { root: host.root, head: host.head(), rest: host.head().quaternion.clone() };
@@ -460,6 +463,7 @@ export class Director {
     // Portrait: stand further back along the same line, and open the lens a little
     const wide = Math.max(1 - ramp(p, 0.03, 0.1), ramp(p, 0.945, 0.985));
     cam.position.sub(look).multiplyScalar(1 + portrait * lerp(0.14, 0.75, wide)).add(look);
+    const open = portrait * (1 - smooth(ramp(p, 0.02, 0.095)));
     if (portrait) {
       // A narrow frame cannot hold two rooms, so follow the student between them
       const between = ramp(p, 0.465, 0.485) * (1 - ramp(p, 0.54, 0.57)) + ramp(p, 0.712, 0.728) * (1 - ramp(p, 0.76, 0.785));
@@ -467,14 +471,14 @@ export class Director {
       look.x += dx;
       cam.position.x += dx;
       // The row of rooms is too wide for a phone, so the film ends back on the building's front
-      const end = portrait * smooth(ramp(p, 0.955, 0.995));
-      if (end > 0) {
-        const [h0] = WIDE;
-        const hl = this.tan.set(h0.look[0], h0.look[1], h0.look[2]);
-        const hp = this.at.set(h0.pos[0], h0.pos[1], h0.pos[2]).sub(hl).multiplyScalar(1 + portrait * 0.75).add(hl);
-        cam.position.lerp(hp, end);
-        look.lerp(hl, end);
+      const front = Math.max(open, portrait * smooth(ramp(p, 0.955, 0.995)));
+      if (front > 0) {
+        cam.position.lerp(this.at.set(...PHONE_FRONT.pos), front);
+        look.lerp(this.tan.set(...PHONE_FRONT.look), front);
       }
+      // Keep the reception desk in frame while they walk in
+      const desk = portrait * ramp(p, 0.13, 0.155) * (1 - ramp(p, 0.19, 0.215));
+      look.z -= 0.75 * desk;
     }
     if (portrait) cam.position.y = Math.max(cam.position.y, 0.6);
     cam.fov = o[6] + portrait * lerp(17, 14, wide);
@@ -485,13 +489,13 @@ export class Director {
     const labSide = ramp(p, 0.52, 0.57) * (1 - ramp(p, 0.695, 0.725)) + ramp(p, 0.75, 0.785) * (1 - ramp(p, 0.855, 0.88));
     const passing = ramp(p, 0.455, 0.49) * (1 - ramp(p, 0.52, 0.57)) + ramp(p, 0.695, 0.725) * (1 - ramp(p, 0.75, 0.785));
     const sx = (1 - portrait) * quiet * lerp(lerp(-0.11, 0.13, labSide), 0, passing) - (1 - portrait) * heroShift * 0.3;
-    const sy = portrait * 0.15 * quiet - (1 - portrait) * heroShift * 0.02;
+    const sy = portrait * (0.15 * quiet + 0.06 * open) - (1 - portrait) * heroShift * 0.02;
     cam.setViewOffset(width, height, sx * width, sy * height, width, height);
     cam.lookAt(look);
     cam.updateProjectionMatrix();
 
-    const open = ramp(p, ...T.doorsOpen);
-    this.doors.forEach(({ hinge, side }) => (hinge.rotation.y = side * open * 1.72));
+    const ajar = ramp(p, ...T.doorsOpen);
+    this.doors.forEach(({ hinge, side }) => (hinge.rotation.y = side * ajar * 1.72));
     this.board.draw(linear(p, ...T.lesson));
     this.screen.draw(p < T.codeRuns - 0.02 ? linear(p, T.typing[0], T.codeRuns - 0.02) * 0.72 : 0.72 + linear(p, T.codeRuns - 0.02, T.codeRuns + 0.02) * 0.28);
     this.list.draw(ramp(p, T.pinned[1] - 0.008, T.pinned[1] + 0.006));

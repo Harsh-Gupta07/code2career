@@ -103,7 +103,11 @@ export function Story() {
 
   useEffect(() => {
     if (still || !section.current) return;
-    const go = (p: number) => {
+    // Phones: the first swipe should carry you to the open doors, so the start of the film runs quicker
+    const phone = window.matchMedia('(max-width: 820px)');
+    const go = (progress: number) => {
+      const [swipe, doors] = [0.06, 0.12];
+      const p = !phone.matches ? progress : progress < swipe ? (progress / swipe) * doors : doors + ((progress - swipe) / (1 - swipe)) * (1 - doors);
       drive.current.p = p;
       drive.current.kick();
       if (bar.current) bar.current.style.transform = `scaleX(${p})`;
@@ -124,7 +128,10 @@ export function Story() {
   return (
     <section ref={section} className="story" aria-label="The Code2Career journey">
       <div ref={stage} className="stage">
-        <img className={ready ? 'poster gone' : 'poster'} src="./stills/hero.jpg" alt="" />
+        <picture>
+          <source media="(max-width: 820px)" srcSet="./stills/hero-phone.jpg" />
+          <img className={ready ? 'poster gone' : 'poster'} src="./stills/hero.jpg" alt="" />
+        </picture>
         <Guard onFail={() => setStill(true)}>
           <Suspense fallback={null}>
             <StoryCanvas drive={drive} still={false} onReady={() => setReady(true)} />

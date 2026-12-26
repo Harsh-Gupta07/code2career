@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type { Pose } from './figure';
-import { moustache, turban } from './turban';
+import { dupatta } from './dupatta';
 
 /**
  * Real, photo-textured people from Microsoft Rocketbox (MIT licence), converted by tools/convert-people.cjs.
@@ -18,7 +18,7 @@ const PEOPLE = {
   student: { height: 1.75, normals: true },
   teacher: { height: 1.71, normals: true },
   panel: { height: 1.66, normals: true },
-  reception: { height: 1.8, normals: true },
+  reception: { height: 1.66, normals: true },
   m09: { height: 1.74 }, m17: { height: 1.7 }, m08: { height: 1.77 },
   f08: { height: 1.62 }, f12: { height: 1.6 }, f09: { height: 1.64 },
 } as const;
@@ -131,7 +131,7 @@ const tmpC = new THREE.Vector3();
 const tmpQ = new THREE.Quaternion();
 const eul = new THREE.Euler();
 
-export type Extra = { backpack?: string; glasses?: boolean; turban?: string };
+export type Extra = { backpack?: string; glasses?: boolean; dupatta?: [cloth: string, border: string] };
 
 export class Person {
   root = new THREE.Group();
@@ -224,13 +224,11 @@ export class Person {
       }
       head.add(g);
     }
-    if (extra.turban) {
-      const { LEye, REye, MUpperLip } = kit.marks;
-      const wrap = turban(extra.turban);
-      wrap.position.copy(LEye).add(REye).multiplyScalar(0.5).sub(R('Head'));
-      const hair = moustache('#17110E');
-      hair.position.copy(MUpperLip).sub(R('Head'));
-      head.add(wrap, hair);
+    if (extra.dupatta) {
+      const chest = R('Spine2');
+      const cloth = dupatta(kit.geometry, new THREE.Vector3(0, (chest.y + R('Neck').y) / 2 + 0.02, R('Neck').z), ...extra.dupatta);
+      cloth.position.copy(chest).negate();
+      this.bones.get('Spine2')!.add(cloth);
     }
     if (extra.backpack) this.backpack = this.buildBackpack(extra.backpack);
     this.apply({
